@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackX | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-body">
+  <div class="page-loader" id="pageLoader">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar__brand">
+          <div class="sidebar__logo" aria-hidden="true">
+            <span class="sidebar__logo-core">T</span>
+            <span class="sidebar__logo-x">X</span>
+            <span class="sidebar__logo-ring"></span>
+          </div>
+          <div>
+            <h1>TrackX</h1>
+            <p>Expense Suite</p>
+          </div>
+        </div>
+
+        <nav class="sidebar__nav">
+          <a href="#dashboard" class="nav-link active"><i class="fa-solid fa-chart-pie"></i>Dashboard</a>
+          <a href="#transactions" class="nav-link"><i class="fa-solid fa-table-list"></i>Transactions</a>
+          <a href="#cards" class="nav-link"><i class="fa-regular fa-credit-card"></i>Cards</a>
+          <a href="#bank" class="nav-link"><i class="fa-solid fa-building-columns"></i>Bank Accounts</a>
+          <a href="#notifications" class="nav-link"><i class="fa-regular fa-bell"></i>Notifications</a>
+          <a href="#settings" class="nav-link"><i class="fa-solid fa-gear"></i>Settings</a>
+        </nav>
+      </div>
+
+      <div class="sidebar__footer">
+        <button type="button" id="logoutBtn" class="ghost-btn full-width">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="menu-btn" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="hero-copy">
+            <span class="eyebrow">Project Finance Command Center</span>
+            <h2>Financial Overview</h2>
+            <p>Track your project spending in real time.</p>
+          </div>
+        </div>
+
+        <div class="topbar__actions">
+          <button type="button" id="themeToggle" class="icon-btn" title="Toggle theme">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+          <button type="button" id="headerNotifyBtn" class="icon-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <button type="button" id="quickAddBtn" class="icon-btn accent-btn" title="Add transaction">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="profile-chip">
+            <img id="profileAvatar" alt="User avatar" />
+            <div>
+              <strong id="profileName">User</strong>
+              <span>Project Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-card__icon income-bg">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <p>Current Balance</p>
+            <h3 id="currentBalance">$0.00</h3>
+            <span id="balanceChange" class="trend neutral">0% from last month</span>
+          </div>
+          <div class="metric-card__shine"></div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card__icon success-bg">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+          </div>
+          <div>
+            <p>Total Income</p>
+            <h3 id="totalIncome">$0.00</h3>
+            <span id="incomeChange" class="trend positive">0% growth</span>
+          </div>
+          <div class="metric-card__shine"></div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card__icon expense-bg">
+            <i class="fa-solid fa-arrow-trend-down"></i>
+          </div>
+          <div>
+            <p>Total Expenses</p>
+            <h3 id="totalExpense">$0.00</h3>
+            <span id="expenseChange" class="trend negative">0% change</span>
+          </div>
+          <div class="metric-card__shine"></div>
+        </article>
+      </section>
+
+      <section class="insight-strip">
+        <article class="insight-card insight-card--accent">
+          <div class="insight-card__icon">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <div>
+            <span>Budget Used</span>
+            <strong id="budgetUsageValue">0%</strong>
+            <p id="budgetUsageCopy">No budget activity yet.</p>
+          </div>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-card__icon">
+            <i class="fa-solid fa-calendar-week"></i>
+          </div>
+          <div>
+            <span>This Week Spend</span>
+            <strong id="weeklySpendValue">$0.00</strong>
+            <p id="weeklySpendCopy">Nothing logged this week.</p>
+          </div>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-card__icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div>
+            <span>Top Category</span>
+            <strong id="topCategoryValue">No category</strong>
+            <p id="topCategoryCopy">Add transactions to reveal trends.</p>
+          </div>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-card__icon">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div>
+            <span>Last Activity</span>
+            <strong id="lastActivityValue">No activity</strong>
+            <p id="lastActivityCopy">Your latest financial move will appear here.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel panel--wide">
+          <div class="panel__header">
+            <div>
+              <h3>Monthly Transactions</h3>
+              <p>Income vs expense activity this year</p>
+            </div>
+          </div>
+          <canvas id="monthlyChart"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h3>Transfer Methods</h3>
+              <p>Distribution by channel</p>
+            </div>
+          </div>
+          <canvas id="transferChart"></canvas>
+        </article>
+      </section>
+
+      <section class="content-grid content-grid--feature">
+        <article class="panel panel--wide">
+          <div class="panel__header">
+            <div>
+              <h3>Spending Intelligence</h3>
+              <p>Quick signals based on recent activity and project mix</p>
+            </div>
+          </div>
+
+          <div class="summary-spotlight" id="summarySpotlight"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h3>Budget Progress</h3>
+              <p>How categories are performing against suggested caps</p>
+            </div>
+          </div>
+
+          <div class="budget-list" id="budgetList"></div>
+        </article>
+      </section>
+
+      <section class="content-grid content-grid--feature">
+        <article class="panel panel--wide" id="assistant">
+          <div class="panel__header">
+            <div>
+              <h3>TrackX AI Assistant</h3>
+              <p>Ask for budget guidance, cash flow trends, and quick actions from your live data</p>
+            </div>
+            <span class="assistant-badge">Live Copilot</span>
+          </div>
+
+          <div class="assistant-shell">
+            <div class="assistant-chat" id="assistantChat" aria-live="polite"></div>
+
+            <div class="assistant-suggestions" id="assistantSuggestions">
+              <button type="button" class="assistant-chip">How is my cash flow this month?</button>
+              <button type="button" class="assistant-chip">Which category needs attention?</button>
+              <button type="button" class="assistant-chip">What should I do next?</button>
+            </div>
+
+            <form id="assistantForm" class="assistant-form">
+              <label class="sr-only" for="assistantInput">Ask TrackX AI Assistant</label>
+              <input
+                type="text"
+                id="assistantInput"
+                placeholder="Ask about spending, trends, or your next best action..."
+                maxlength="180"
+              />
+              <button type="submit" class="primary-btn">Ask AI</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h3>Assistant Quick Actions</h3>
+              <p>Prompts grounded in your current transaction history</p>
+            </div>
+          </div>
+
+          <div class="highlights-grid" id="assistantQuickActions"></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h3>Add Income / Expense</h3>
+              <p>Keep your records current</p>
+            </div>
+          </div>
+
+          <form id="transactionForm" class="transaction-form">
+            <label class="input-group">
+              <span>Title</span>
+              <input type="text" id="entryTitle" placeholder="Website redesign" required />
+            </label>
+
+            <div class="form-row">
+              <label class="input-group">
+                <span>Amount</span>
+                <input type="number" id="entryAmount" min="0" step="0.01" placeholder="1200" required />
+              </label>
+              <label class="input-group">
+                <span>Type</span>
+                <select id="entryType" required>
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="input-group">
+                <span>Category</span>
+                <select id="entryCategory" required>
+                  <option value="Operations">Operations</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Software">Software</option>
+                  <option value="Payroll">Payroll</option>
+                  <option value="Client Payment">Client Payment</option>
+                </select>
+              </label>
+              <label class="input-group">
+                <span>Date</span>
+                <input type="date" id="entryDate" required />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="input-group">
+                <span>Payment Method</span>
+                <select id="entryMethod" required>
+                  <option value="Card Transfer">Card Transfer</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="Wallet Transfer">Wallet Transfer</option>
+                </select>
+              </label>
+              <label class="input-group">
+                <span>Status</span>
+                <select id="entryStatus" required>
+                  <option value="Success">Success</option>
+                  <option value="Failed">Failed</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" class="primary-btn">Save Entry</button>
+          </form>
+        </article>
+
+        <article class="panel" id="notifications">
+          <div class="panel__header">
+            <div>
+              <h3>Notifications</h3>
+              <p>Recent system updates</p>
+            </div>
+          </div>
+          <div id="notificationList" class="notification-list"></div>
+        </article>
+      </section>
+
+      <section class="content-grid content-grid--feature">
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h3>Activity Timeline</h3>
+              <p>A live stream of the most meaningful finance events</p>
+            </div>
+          </div>
+
+          <div id="activityTimeline" class="activity-timeline"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h3>Highlights</h3>
+              <p>Small details that make the workspace feel more personal</p>
+            </div>
+          </div>
+
+          <div class="highlights-grid" id="highlightsGrid"></div>
+        </article>
+      </section>
+
+      <section id="transactions" class="panel">
+        <div class="panel__header panel__header--stack">
+          <div>
+            <h3>Transactions</h3>
+            <p>Search, filter, export, and manage records</p>
+          </div>
+
+          <div class="table-tools">
+            <input type="search" id="searchInput" placeholder="Search transactions..." />
+            <select id="monthFilter">
+              <option value="all">All Months</option>
+            </select>
+            <select id="yearFilter">
+              <option value="all">All Years</option>
+            </select>
+            <button type="button" id="downloadCsvBtn" class="ghost-btn">Download CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cards" class="panel">
+        <div class="panel__header">
+          <div>
+            <h3>Cards</h3>
+            <p>Payment cards and usage summary</p>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section>
+
+      <section id="bank" class="panel">
+        <div class="panel__header">
+          <div>
+            <h3>Bank Accounts</h3>
+            <p>Connected account overview</p>
+          </div>
+        </div>
+
+        <div class="account-list" id="bankAccountsList"></div>
+      </section>
+
+      <section id="settings" class="panel">
+        <div class="panel__header">
+          <div>
+            <h3>Settings</h3>
+            <p>Profile, preferences, and workspace controls</p>
+          </div>
+        </div>
+
+        <div class="settings-grid" id="settingsGrid"></div>
+      </section>
+
+      <section id="rate-us" class="panel">
+        <div class="panel__header">
+          <div>
+            <h3>Rate TrackX</h3>
+            <p>Tell us what feels great and what should improve next</p>
+          </div>
+        </div>
+
+        <form id="rateUsForm" class="rate-form">
+          <div class="rating-stars" role="radiogroup" aria-label="Rate TrackX">
+            <input type="radio" name="rating" id="rating5" value="5" />
+            <label for="rating5" aria-label="5 stars">&#9733;</label>
+            <input type="radio" name="rating" id="rating4" value="4" />
+            <label for="rating4" aria-label="4 stars">&#9733;</label>
+            <input type="radio" name="rating" id="rating3" value="3" />
+            <label for="rating3" aria-label="3 stars">&#9733;</label>
+            <input type="radio" name="rating" id="rating2" value="2" />
+            <label for="rating2" aria-label="2 stars">&#9733;</label>
+            <input type="radio" name="rating" id="rating1" value="1" />
+            <label for="rating1" aria-label="1 star">&#9733;</label>
+          </div>
+
+          <div class="feedback-chips" id="feedbackChips">
+            <button type="button" class="feedback-chip">Fast dashboard</button>
+            <button type="button" class="feedback-chip">Clean UI</button>
+            <button type="button" class="feedback-chip">Useful charts</button>
+            <button type="button" class="feedback-chip">Needs mobile polish</button>
+          </div>
+
+          <label class="input-group">
+            <span>Share your feedback</span>
+            <textarea id="feedbackMessage" rows="4" placeholder="What do you like most, or what should we improve next?"></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn rate-submit">Send Feedback</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
