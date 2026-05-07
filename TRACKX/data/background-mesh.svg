@@ -1,0 +1,52 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1200" fill="#07111F"/>
+  <g filter="url(#blurA)">
+    <circle cx="246" cy="213" r="270" fill="#4F46E5" fill-opacity="0.55"/>
+    <circle cx="1338" cy="256" r="248" fill="#0EA5E9" fill-opacity="0.48"/>
+    <circle cx="1112" cy="903" r="318" fill="#14B8A6" fill-opacity="0.34"/>
+    <circle cx="519" cy="909" r="230" fill="#8B5CF6" fill-opacity="0.28"/>
+  </g>
+  <g opacity="0.42">
+    <path d="M58 969C243 803 430 737 598 750C807 767 927 980 1148 964C1290 954 1408 861 1542 717" stroke="url(#lineA)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M129 243C310 315 449 430 598 436C732 442 808 358 946 334C1148 299 1308 381 1495 551" stroke="url(#lineB)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M303 1087C426 932 530 859 689 840C860 819 991 871 1117 803C1235 740 1334 624 1449 432" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g opacity="0.55">
+    <circle cx="241" cy="246" r="4" fill="white"/>
+    <circle cx="542" cy="386" r="3" fill="white"/>
+    <circle cx="734" cy="334" r="3.5" fill="#C4B5FD"/>
+    <circle cx="1078" cy="301" r="4" fill="#BAE6FD"/>
+    <circle cx="1285" cy="412" r="3" fill="white"/>
+    <circle cx="378" cy="812" r="3.5" fill="#99F6E4"/>
+    <circle cx="971" cy="878" r="4" fill="#E9D5FF"/>
+    <circle cx="1293" cy="806" r="3" fill="white"/>
+  </g>
+  <g opacity="0.18">
+    <path d="M0 180H1600" stroke="white"/>
+    <path d="M0 420H1600" stroke="white"/>
+    <path d="M0 660H1600" stroke="white"/>
+    <path d="M0 900H1600" stroke="white"/>
+    <path d="M220 0V1200" stroke="white"/>
+    <path d="M520 0V1200" stroke="white"/>
+    <path d="M820 0V1200" stroke="white"/>
+    <path d="M1120 0V1200" stroke="white"/>
+    <path d="M1420 0V1200" stroke="white"/>
+  </g>
+  <defs>
+    <filter id="blurA" x="-224" y="-257" width="2032" height="1740" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_1_1"/>
+    </filter>
+    <linearGradient id="lineA" x1="58" y1="969" x2="1542" y2="717" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5B4FC"/>
+      <stop offset="0.5" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="lineB" x1="129" y1="243" x2="1495" y2="551" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F3FF"/>
+      <stop offset="0.45" stop-color="#93C5FD"/>
+      <stop offset="1" stop-color="#99F6E4"/>
+    </linearGradient>
+  </defs>
+</svg>
